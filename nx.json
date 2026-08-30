@@ -1,11 +1,11 @@
 {
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "extends": "nx/presets/npm.json",
   "pluginsConfig": {
     "@nx/js": {
       "analyzeSourceFiles": true
     }
   },
-  "extends": "nx/presets/npm.json",
-  "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "plugins": [
     {
       "plugin": "@nx/js/typescript",
@@ -65,6 +65,12 @@
         "{projectRoot}/supabase/config.toml"
       ],
       "outputs": ["{projectRoot}/src/types/supabase.ts"]
+    }
+  },
+  "release": {
+    "projects": ["supabase"],
+    "version": {
+      "preVersionCommand": "npx nx run-many -t build"
     }
   }
 }

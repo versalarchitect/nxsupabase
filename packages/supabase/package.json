@@ -22,6 +22,11 @@
     "payments",
     "micropayments"
   ],
+  "files": [
+    "dist",
+    "executors.json",
+    "generators.json"
+  ],
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -30,7 +35,7 @@
   "exports": {
     "./package.json": "./package.json",
     ".": {
-      "@nx-supabase/source": "./src/index.ts",
+      "@nxsupabase/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
@@ -38,49 +43,12 @@
     "./generators.json": "./generators.json",
     "./executors.json": "./executors.json"
   },
-  "nx": {
-    "targets": {
-      "build": {
-        "executor": "@nx/js:tsc",
-        "outputs": ["{options.outputPath}"],
-        "options": {
-          "outputPath": "packages/supabase/dist",
-          "main": "packages/supabase/src/index.ts",
-          "tsConfig": "packages/supabase/tsconfig.lib.json",
-          "rootDir": "packages/supabase/src",
-          "generatePackageJson": false,
-          "assets": [
-            {
-              "input": "./packages/supabase/src",
-              "glob": "**/!(*.ts)",
-              "output": "."
-            },
-            {
-              "input": "./packages/supabase/src",
-              "glob": "**/*.d.ts",
-              "output": "."
-            },
-            {
-              "input": "./packages/supabase",
-              "glob": "generators.json",
-              "output": "."
-            },
-            {
-              "input": "./packages/supabase",
-              "glob": "executors.json",
-              "output": "."
-            }
-          ]
-        }
-      }
-    }
-  },
   "peerDependencies": {
     "@nx/devkit": ">=18.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0",
-    "dotenv": "^16.3.0",
+    "dotenv": "^16.4.5",
     "detect-port": "^1.5.1"
   }
 }
